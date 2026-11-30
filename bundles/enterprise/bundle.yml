@@ -1,0 +1,28 @@
+schema_version: "1.0"
+
+bundle:
+  id: "enterprise"
+  name: "Enterprise Governed SDD & Brownfield Bundle"
+  version: "1.0.0"
+  role: "developer"
+  description: "Generalized enterprise SDD setup: 10-Article Enterprise Constitution preset (preserving stock spec/plan/tasks templates), Brownfield & Legacy extension, and hybrid governed SDD workflow."
+  author: "InsurSpec-V2"
+  license: "MIT"
+
+requires:
+  speckit_version: ">=1.0.0"
+  tools: []
+  mcp: []
+
+provides:
+  presets:
+    - id: "enterprise"
+      version: "1.0.0"
+  extensions:
+    - id: "brownfield"
+      version: "1.0.0"
+  workflows:
+    - id: "enterprise"
+      version: "1.0.0"
+
+tags: ["enterprise", "governance", "brownfield", "sdd", "skills-factory"]

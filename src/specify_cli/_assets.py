@@ -101,6 +101,25 @@ def _locate_bundled_preset(preset_id: str) -> Path | None:
     return None
 
 
+def _locate_bundled_skills_factory() -> Path | None:
+    """Return the path to the bundled skills_factory directory, or None.
+
+    Checks the wheel's core_pack first, then falls back to the
+    source-checkout ``skills_factory/`` directory.
+    """
+    core = _locate_core_pack()
+    if core is not None:
+        candidate = core / "skills_factory"
+        if candidate.is_dir():
+            return candidate
+
+    candidate = _repo_root() / "skills_factory"
+    if candidate.is_dir():
+        return candidate
+
+    return None
+
+
 def get_speckit_version() -> str:
     """Get current spec-kit version."""
     # Mirror _version._get_installed_version(): a malformed installed

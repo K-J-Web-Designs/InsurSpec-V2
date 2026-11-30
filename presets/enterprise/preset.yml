@@ -1,0 +1,70 @@
+schema_version: "1.0"
+
+preset:
+  id: "enterprise"
+  name: "Enterprise Governance & SDD"
+  version: "1.0.0"
+  description: "Generalized enterprise SDD preset: 10-Article Constitution, Ambiguity/Grill triage, Essential Test Triad, Skills Factory routing, Backstage cataloging, and deterministic compliance gates. Keeps upstream spec/plan/tasks templates untouched."
+  author: "InsurSpec-V2"
+  repository: "https://github.com/K-J-Web-Designs/InsurSpec-V2"
+  license: "MIT"
+
+requires:
+  speckit_version: ">=1.0.0"
+
+provides:
+  templates:
+    - type: "template"
+      name: "constitution-template"
+      file: "templates/constitution-template.md"
+      description: "Generalized 10-Article Enterprise Engineering Constitution"
+      replaces: "constitution-template"
+      strategy: "replace"
+
+    - type: "command"
+      name: "speckit.specify"
+      file: "commands/speckit.specify.md"
+      description: "Adds Ambiguity Triage and Skills Factory routing guidance"
+      replaces: "speckit.specify"
+      strategy: "append"
+
+    - type: "command"
+      name: "speckit.clarify"
+      file: "commands/speckit.clarify.md"
+      description: "Adds structured Grill triage with 2-3 concrete options"
+      replaces: "speckit.clarify"
+      strategy: "append"
+
+    - type: "command"
+      name: "speckit.plan"
+      file: "commands/speckit.plan.md"
+      description: "Adds deterministic plan compliance audit and Backstage check"
+      replaces: "speckit.plan"
+      strategy: "append"
+
+    - type: "command"
+      name: "speckit.tasks"
+      file: "commands/speckit.tasks.md"
+      description: "Enforces Essential Test Triad and anti-slop task acceptance criteria"
+      replaces: "speckit.tasks"
+      strategy: "append"
+
+    - type: "command"
+      name: "speckit.implement"
+      file: "commands/speckit.implement.md"
+      description: "Loads routed SKILL.md playbooks on demand and enforces Expand-Contract"
+      replaces: "speckit.implement"
+      strategy: "append"
+
+    - type: "command"
+      name: "speckit.converge"
+      file: "commands/speckit.converge.md"
+      description: "Adds deterministic compliance review and signed COMPLIANCE_RECEIPT.json"
+      replaces: "speckit.converge"
+      strategy: "append"
+
+tags:
+  - "enterprise"
+  - "governance"
+  - "compliance"
+  - "skills-factory"

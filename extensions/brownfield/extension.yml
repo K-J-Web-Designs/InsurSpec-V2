@@ -1,0 +1,43 @@
+schema_version: "1.0"
+
+extension:
+  id: brownfield
+  name: "Enterprise Brownfield & Legacy Modernization"
+  version: "1.0.0"
+  description: "Generalized brownfield engineering commands: repository discovery, non-blocking legacy audit, Expand-Contract refactor planning, golden-master characterization tests, blast-radius impact analysis, and incident RCA."
+  category: "process"
+  effect: "read-write"
+  author: InsurSpec-V2
+  repository: https://github.com/K-J-Web-Designs/InsurSpec-V2
+  license: MIT
+
+requires:
+  speckit_version: ">=1.0.0"
+
+provides:
+  commands:
+    - name: speckit.brownfield.analyze-repo
+      file: commands/speckit.brownfield.analyze-repo.md
+      description: "Run deterministic repository discovery (languages, entry points, integrations, sensitive-data surfaces) and produce a baseline architecture summary"
+    - name: speckit.brownfield.audit-legacy
+      file: commands/speckit.brownfield.audit-legacy.md
+      description: "Run a non-blocking Constitution & secret hygiene baseline scan producing docs/LEGACY_AUDIT.md"
+    - name: speckit.brownfield.refactor-plan
+      file: commands/speckit.brownfield.refactor-plan.md
+      description: "Create a non-breaking Expand-Contract refactoring plan for an existing service or module"
+    - name: speckit.brownfield.characterize
+      file: commands/speckit.brownfield.characterize.md
+      description: "Generate golden-master characterization tests locking down existing behavior before refactoring"
+    - name: speckit.brownfield.impact
+      file: commands/speckit.brownfield.impact.md
+      description: "Analyze cross-team blast radius across APIs, schemas, event contracts, and Backstage entities"
+    - name: speckit.brownfield.incident-rca
+      file: commands/speckit.brownfield.incident-rca.md
+      description: "Triage a production stack trace or DLQ event and propose a minimal, verified fix"
+
+tags:
+  - "brownfield"
+  - "legacy"
+  - "modernization"
+  - "refactoring"
+  - "incident"
