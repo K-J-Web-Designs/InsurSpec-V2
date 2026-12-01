@@ -514,6 +514,18 @@ from .workflows.step.command_add import workflow_step_add  # noqa: E402,F401
 from .workflows.step.command_remove import workflow_step_remove  # noqa: E402,F401
 
 
+# ===== Editable Prompt, Skills Factory & Compliance Commands =====
+
+from .prompts._commands import register as _register_prompt_cmds  # noqa: E402
+_register_prompt_cmds(app)
+
+from .skills_factory._commands import register as _register_skill_cmds  # noqa: E402
+_register_skill_cmds(app)
+
+from .compliance._commands import register as _register_compliance_cmds  # noqa: E402
+_register_compliance_cmds(app)
+
+
 def main():
     # On Windows the default stdout/stderr code page (e.g. cp1252) cannot encode
     # the Rich banner and box-drawing glyphs, so the CLI crashes with

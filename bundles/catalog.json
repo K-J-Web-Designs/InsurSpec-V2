@@ -46,6 +46,28 @@
       },
       "tags": ["assessment", "discovery", "triage", "product"],
       "verified": true
+    },
+    "enterprise": {
+      "id": "enterprise",
+      "name": "Enterprise Governed SDD & Brownfield Bundle",
+      "version": "1.0.0",
+      "role": "developer",
+      "description": "Generalized enterprise SDD setup: 10-Article Enterprise Constitution preset (preserving stock spec/plan/tasks templates), Brownfield & Legacy extension, and hybrid governed SDD workflow.",
+      "author": "InsurSpec-V2",
+      "license": "MIT",
+      "download_url": "https://raw.githubusercontent.com/K-J-Web-Designs/InsurSpec-V2/main/bundles/enterprise/bundle.yml",
+      "repository": "https://github.com/K-J-Web-Designs/InsurSpec-V2",
+      "requires": {
+        "speckit_version": ">=1.0.0"
+      },
+      "provides": {
+        "extensions": 1,
+        "presets": 1,
+        "steps": 0,
+        "workflows": 1
+      },
+      "tags": ["enterprise", "governance", "brownfield", "sdd", "skills-factory"],
+      "verified": true
     }
   }
 }

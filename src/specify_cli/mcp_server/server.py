@@ -9,7 +9,9 @@ from mcp.server import MCPServer
 from mcp.types import CallToolResult, TextContent
 
 from ..artifacts._mcp import register as register_artifacts
+from ..compliance._mcp import register as register_compliance
 from ..mcp_version import register as register_version
+from ..skills_factory._mcp import register as register_skills_factory
 from ..workflows._mcp import register as register_workflows
 from .catalog import (
     CommandAdapterError,
@@ -91,6 +93,8 @@ def create_server(
     register_version(server)
     register_artifacts(server, launch_directory=server_launch_directory)
     register_workflows(server, launch_directory=server_launch_directory)
+    register_skills_factory(server, launch_directory=server_launch_directory)
+    register_compliance(server, launch_directory=server_launch_directory)
 
     return server
 
