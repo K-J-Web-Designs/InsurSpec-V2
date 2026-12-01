@@ -1050,6 +1050,23 @@ class RunState:
                     errors="backslashreplace",
                 ) as f:
                     f.write(json.dumps(entry, ensure_ascii=False) + "\n")
+        # Mirror into the project-wide durable, hash-chained event log (best-effort so
+        # legacy run-directory tests with mocked paths never break).
+        if self.project_root is not None:
+            try:
+                from ..event_log.store import DurableEventLog
+
+                event_name = str(entry.get("event") or "workflow.event")
+                payload = {k: v for k, v in entry.items() if k not in {"event", "timestamp"}}
+                payload.setdefault("workflow_id", self.workflow_id)
+                DurableEventLog(self.project_root).emit(
+                    event_name,
+                    payload,
+                    run_id=self.run_id,
+                    actor="workflow",
+                )
+            except OSError:
+                pass
 
 
 # -- Workflow Engine ------------------------------------------------------
@@ -1205,6 +1222,7 @@ class WorkflowEngine:
         state.workflow_dir = workflow_dir
         state.status = RunStatus.RUNNING
         state.save()
+        state.append_log({"event": "workflow_started", "workflow_id": definition.id})
 
         context = StepContext(
             inputs=resolved_inputs,
@@ -1324,6 +1342,13 @@ class WorkflowEngine:
         state.error = None
         state.status = RunStatus.RUNNING
         state.save()
+        state.append_log(
+            {
+                "event": "workflow_resumed",
+                "workflow_id": definition.id,
+                "step_index": state.current_step_index,
+            }
+        )
 
         # Resume from the current step — re-execute it so gates
         # can prompt interactively again.

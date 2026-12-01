@@ -121,6 +121,19 @@ def register(app: typer.Typer) -> None:
             signer = AuditSigner(root)
             receipt_path = signer.write_receipt(report, output_path=out)
 
+        from ..event_log.store import DurableEventLog
+
+        DurableEventLog(root).emit(
+            "compliance.verified",
+            {
+                "passed": report.passed,
+                "signed": sign,
+                "receipt_path": str(receipt_path) if receipt_path is not None else None,
+                "error_count": sum(1 for f in report.findings if f.severity == "error"),
+            },
+            actor="cli",
+        )
+
         if json_output:
             payload = report.to_dict()
             if receipt_path is not None:

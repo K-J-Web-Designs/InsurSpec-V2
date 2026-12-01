@@ -525,6 +525,9 @@ _register_skill_cmds(app)
 from .compliance._commands import register as _register_compliance_cmds  # noqa: E402
 _register_compliance_cmds(app)
 
+from .event_log._commands import register as _register_event_log_cmds  # noqa: E402
+_register_event_log_cmds(app)
+
 
 def main():
     # On Windows the default stdout/stderr code page (e.g. cp1252) cannot encode

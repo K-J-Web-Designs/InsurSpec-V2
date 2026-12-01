@@ -173,12 +173,35 @@ specify compliance install-hooks
 
 ---
 
+## Durable Workflow Event Logs
+
+Every Spec Kit workflow run (`WorkflowEngine`) and governance check (`specify compliance verify`) automatically streams into an append-only, SHA-256 hash-chained log at `.specify/events/events.jsonl` with automatic secret/PII redaction before persistence:
+
+```bash
+# List durable events (supports positional slicing via --after-seq and --limit)
+specify event-log list --limit 20
+specify event-log list --run-id <run-id>
+
+# List recorded workflow runs and reconstruct any run deterministically from raw events
+specify event-log runs
+specify event-log replay <run-id>
+
+# Verify monotonic sequence numbers and SHA-256 hash chain integrity (detects tampering)
+specify event-log verify
+
+# Record a custom durable milestone event (secrets/PII are redacted automatically)
+specify event-log emit gate.approved --run-id <run-id> --data '{"approver": "alice"}'
+```
+
+---
+
 ## MCP Server Integration
 
-Spec Kit's built-in stdio MCP server (`specify mcp`) exposes both upstream Spec Kit tools and all InsurSpec-V2 Skills Factory and Compliance tools on demand:
+Spec Kit's built-in stdio MCP server (`specify mcp`) exposes both upstream Spec Kit tools and all InsurSpec-V2 Skills Factory, Compliance, and Durable Event Log tools on demand:
 
 - **Skills Factory MCP Tools**: `specify_skill_list`, `specify_skill_get`, `specify_skill_route`, `specify_skill_audit`
 - **Compliance MCP Tools**: `specify_compliance_audit_plan`, `specify_compliance_review`, `specify_compliance_verify`
+- **Durable Event Log MCP Tools**: `specify_event_log_list`, `specify_event_log_replay`, `specify_event_log_verify`, `specify_event_log_emit`
 
 ---
 
