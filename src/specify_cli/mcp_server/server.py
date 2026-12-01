@@ -10,6 +10,7 @@ from mcp.types import CallToolResult, TextContent
 
 from ..artifacts._mcp import register as register_artifacts
 from ..compliance._mcp import register as register_compliance
+from ..event_log._mcp import register as register_event_log
 from ..mcp_version import register as register_version
 from ..skills_factory._mcp import register as register_skills_factory
 from ..workflows._mcp import register as register_workflows
@@ -95,6 +96,7 @@ def create_server(
     register_workflows(server, launch_directory=server_launch_directory)
     register_skills_factory(server, launch_directory=server_launch_directory)
     register_compliance(server, launch_directory=server_launch_directory)
+    register_event_log(server, launch_directory=server_launch_directory)
 
     return server
 
