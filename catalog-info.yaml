@@ -1,0 +1,58 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: insurspec-v2
+  title: InsurSpec V2
+  description: Enterprise Spec-Driven Development toolkit built on GitHub Spec Kit with Editable Core Prompts, 26-Skill Skills Factory, Deterministic Compliance Engine, and Brownfield Modernization.
+  annotations:
+    github.com/project-slug: K-J-Web-Designs/InsurSpec-V2
+    backstage.io/techdocs-ref: dir:.
+  tags:
+    - sdd
+    - spec-kit
+    - ai-agent
+    - python
+    - mcp
+    - compliance
+    - enterprise
+  links:
+    - url: https://github.com/K-J-Web-Designs/InsurSpec-V2
+      title: GitHub Repository
+      icon: github
+spec:
+  type: service
+  lifecycle: production
+  owner: user:default/kris
+  system: ai-ventures
+  providesApis:
+    - insurspec-v2-mcp-api
+---
+apiVersion: backstage.io/v1alpha1
+kind: API
+metadata:
+  name: insurspec-v2-mcp-api
+  title: InsurSpec V2 Skills & Compliance MCP API
+  description: MCP server exposing the 26-skill Enterprise/Insurance Skills Factory and deterministic 10-Article Constitutional Compliance Engine.
+spec:
+  type: openapi
+  lifecycle: production
+  owner: user:default/kris
+  system: ai-ventures
+  definition: |
+    openapi: "3.0.0"
+    info:
+      title: InsurSpec V2 MCP & Compliance API
+      version: "2.0.0"
+    paths:
+      /mcp/skills/route:
+        post:
+          summary: Deterministically route task context to governed enterprise/insurance skills
+          responses:
+            "200":
+              description: Matched skill playbooks
+      /mcp/compliance/verify:
+        post:
+          summary: Audit plan, diff, and Backstage catalog against the 10-Article Constitution
+          responses:
+            "200":
+              description: Signed COMPLIANCE_RECEIPT.json

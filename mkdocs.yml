@@ -1,0 +1,3 @@
+site_name: InsurSpec V2
+plugins:
+  - techdocs-core
